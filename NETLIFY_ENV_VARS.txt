@@ -1,0 +1,36 @@
+# Copy these environment variables to Netlify Dashboard
+# Site settings → Environment variables → Add variable
+
+# Database
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/chatlive?retryWrites=true&w=majority
+
+# Authentication
+JWT_SECRET=your-super-secret-jwt-key-change-in-production
+JWT_EXPIRES_IN=7d
+
+# API Security
+API_KEY_SALT=your-api-key-salt-for-hashing
+ENCRYPTION_KEY=32-byte-hex-key-for-server-side-encryption
+
+# Widget Configuration (UPDATE WITH YOUR NETLIFY URL)
+WIDGET_DOMAIN=https://your-site.netlify.app
+NEXT_PUBLIC_WIDGET_URL=https://your-site.netlify.app/widget.js
+
+# Application URLs (UPDATE WITH YOUR NETLIFY URL)
+NEXT_PUBLIC_APP_URL=https://your-site.netlify.app
+NEXT_PUBLIC_SOCKET_URL=https://your-socket-server.com
+
+# AI Configuration
+AI_API_KEY=sk-your-openai-api-key
+AI_API_URL=https://api.openai.com/v1
+AI_MODEL=gpt-4-turbo-preview
+AI_MAX_TOKENS=500
+AI_TEMPERATURE=0.7
+
+# Rate Limiting
+RATE_LIMIT_WINDOW_MS=60000
+RATE_LIMIT_MAX_REQUESTS=100
+
+# Environment
+NODE_ENV=production
+

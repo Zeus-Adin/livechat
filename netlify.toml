@@ -1,0 +1,27 @@
+[build]
+# Run the monorepo build (widget first, then Next.js) from the repo root
+base = "."
+command = "npm ci && npm run build"
+publish = "apps/web/.next"
+
+[build.environment]
+NODE_VERSION = "18"
+NEXT_TELEMETRY_DISABLED = "1"
+NPM_FLAGS = "--legacy-peer-deps"
+
+# Headers for widget.js CORS (handled by Next.js config, but kept here as backup)
+[[headers]]
+  for = "/widget.js"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type"
+
+# Next.js plugin configuration
+[[plugins]]
+package = "@netlify/plugin-nextjs"
+  [plugins.inputs]
+  # Point the plugin at the Next.js app inside the monorepo
+  nextConfigPath = "apps/web/next.config.js"
+
+

@@ -1,0 +1,27 @@
+{
+  "name": "chatlive",
+  "version": "1.0.0",
+  "description": "Production-ready live chat widget platform with E2EE and AI support",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/widget && npm run build --workspace=apps/web",
+    "migrate": "tsx packages/db/migrations/run.ts",
+    "migrate:create": "tsx packages/db/migrations/create.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.15.4",
+    "@types/node": "^20.10.0",
+    "dotenv": "^16.6.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
